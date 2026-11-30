@@ -1,0 +1,45 @@
+Protekcja handlowa – wpływ antydumpingu na handel
+
+=================================================
+
+Tradycyjnym formami protekcji handlowej są cła oraz kwoty importowe. Ich rola jednak maleje od ponad
+pół wieku wraz rozszerzeniem się WTO oraz podpisywaniem bilateralnych umów handlowych. W ich
+miejsce coraz częściej stosuje się m.in. antydumping (AD), który stanowi przykład tzw. protekcji
+uwarunkowanej, czyli działającej w jasno określonych przypadkach. Postępowanie antydumpingowe
+może wszcząć kraj, który uzna, że zagraniczny produkt sprzedawany jest na rynku krajowym po cenie
+niższej niż cena na rynku wytwórcy (mówimy wtedy o dumpingu), oraz sprzedaż ta powoduje szkodę dla
+krajowych producentów. Postępowanie antydumpingowe przypomina postępowanie sądowe. Formą
+kary jest nałożenie ceł antydumpingowych, których zaletą w stosunku do normalnych ceł jest to, że
+działają wybiórczo. Niemniej antydumping może powodować silne ograniczenie handlu w wybranych
+grupach produktowych. Więcej szczegółowych informacji o antydumpingu można znaleźć na stronie
+WTO: https://www.wto.org/english/tratop_e/adp_e/adp_e.htm
+
+Efekt antydumpingu może być bezpośredni w następstwie wprowadzonych ceł antydumpingowych, ale
+również pośredni poprzez „efekt reputacji”, czyli prewencyjne unikanie handlu z krajami, które
+intensywnie stosują antydumping. Vandenbussche i Zanardi (2006) otrzymują wyniki sugerujące, iż efekt
+reputacji silnie ogranicza eksport do krajów intensywnie korzystających z przepisów
+antydumpingowych. Autorzy wykorzystali model grawitacyjny dla bilateralnych strumieni handlu, do
+którego wprowadzili zmienną zerojedynkową, gdy kraj posiada prawodawstwo antydumpingowe, oraz
+zmienne obrazujące faktyczne wykorzystanie antydumpingu w postaci skumulowanej liczby
+rozpoczętych postępowań bądź nałożonych środków.
+
+W pracy empirycznej będziemy chcieli przeprowadzić podobną analizę. Do tego będziemy potrzebować
+danych o bilateralnych strumieniach handlu, zmiennych objaśniających typowych dla modelu
+grawitacyjnego (PKB krajów, odległość, przynależność do rta itp.), oraz danych o postępowaniach AD.
+
+Dane handlowe ściągamy ze strony WITS: https://wits.worldbank.org/default.aspx. Aby skorzystać z
+wyszukiwania zaawansowanego należy się najpierw zarejestrować, a potem zalogować. Wybieramy
+advanced query -> trade data (UN Comtrade). W wyborze zmiennych wybieramy nomenklaturę HS 2002,
+a z opcji standard product groups wybieramy AllSubHeading. Wybieramy odpowiednie kraje raportujące
+i partnerskie, rok 2015, oraz jeden z przepływów: import (albo eksport).
+
+Zmienne objaśniające potrzebne do modelu grawitacyjnego bierzemy z bazy gravity_cepii:
+http://www.cepii.fr/CEPII/en/bdd_modele/download.asp?id=8 (przycisk -> download page; trzeba się
+zarejestrować).
+
+Dane o skumulowanej liczbie postępowań antydumpingowych dla par krajów są dostępne na stronie
+WTO: https://www.wto.org/english/tratop_e/adp_e/adp_e.htm
+
+Literatura:
+Vandenbussche H., Zanardi M. (2006), “The global chilling effects of antidumping proliferation”, CEPR
+Discussion Paper, nr 5597.
