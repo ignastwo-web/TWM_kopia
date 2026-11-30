@@ -1,0 +1,7 @@
+[project]
+name = "projekt-twm"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.txt"
+requires-python = ">=3.11"
+dependencies = []
