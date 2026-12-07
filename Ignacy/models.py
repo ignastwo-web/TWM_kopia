@@ -12,10 +12,11 @@ Data
   - WTO matrices "Reporting Member vs Exporter", cumulative counts 1995 - mid-2014
     (rows: exporter targeted, columns: country initiating / imposing AD)
 
-Run:  uv run --with statsmodels python models.py
+Run (from the repo root):  uv run --with statsmodels python Ignacy/models.py
 """
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -23,6 +24,8 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
 YEAR = 2015
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / "data"  # repo-level data folder
 
 EU28 = [
     "AUT", "BEL", "BGR", "CYP", "CZE", "DEU", "DNK", "ESP", "EST", "FIN", "FRA",
@@ -78,7 +81,7 @@ WTO_NAMES = {
 
 # --------------------------------------------------------------------------- data
 def load_trade() -> pd.DataFrame:
-    w = pd.read_parquet("data/wits_imports_2015.parquet")
+    w = pd.read_parquet(DATA / "wits_imports_2015.parquet")
     w = w.rename(columns={"ReporterISO3": "iso_d", "PartnerISO3": "iso_o",
                           "TradeValue in 1000 USD": "imports"})
     w = w[(w.iso_d != "All") & (w.iso_d != "EUN")]
@@ -94,7 +97,7 @@ def load_gravity() -> pd.DataFrame:
     cols = ["iso3_o", "iso3_d", "gdp_o", "gdp_d", "pop_o", "pop_d", "dist", "contig",
             "comlang_off", "comcol", "col_dep_ever", "fta_wto", "wto_o", "wto_d",
             "eu_o", "eu_d"]
-    g = pd.read_parquet("data/cepii_gravity_1948-2021.parquet",
+    g = pd.read_parquet(DATA / "cepii_gravity_1948-2021.parquet",
                         filters=[("year", "==", YEAR)], columns=cols + ["country_exists_o", "country_exists_d"])
     g = g[(g.country_exists_o == 1) & (g.country_exists_d == 1) & (g.iso3_o != g.iso3_d)]
     g = g.rename(columns={"iso3_o": "iso_o", "iso3_d": "iso_d"}).drop_duplicates(["iso_o", "iso_d"])
@@ -152,8 +155,8 @@ def build() -> pd.DataFrame:
     df = df.merge(trade, on=["iso_o", "iso_d"], how="left")
     df["imports"] = df.imports.fillna(0)
 
-    for path, name in [("data/wto_initiations_1995-2014.parquet", "init"),
-                       ("data/wto_measures_1995-2014.parquet", "meas")]:
+    for path, name in [(DATA / "wto_initiations_1995-2014.parquet", "init"),
+                       (DATA / "wto_measures_1995-2014.parquet", "meas")]:
         bil, tot = load_ad_matrix(path, name)
         df = df.merge(bil, on=["iso_o", "iso_d"], how="left")
         df[name] = df[name].fillna(0)
@@ -256,7 +259,7 @@ def main():
                           .head(12).to_dict(),
         "top_targets": df.groupby("iso_o").init.sum().sort_values(ascending=False).head(10).to_dict(),
     }
-    with open("results.json", "w") as f:
+    with open(HERE / "results.json", "w") as f:
         json.dump(out, f, indent=1, default=float)
 
 
