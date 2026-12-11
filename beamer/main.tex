@@ -1,12 +1,13 @@
 \documentclass[aspectratio=169,12pt]{beamer}
 
 \usepackage{fontspec}
+\usepackage[polish]{babel}
 \usepackage{graphicx}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
 \usepackage{csquotes}
-\usepackage[style=authoryear-ibid,backend=biber]{biblatex}
+\usepackage[style=authoryear-ibid,backend=biber,dashed=false]{biblatex}
 \addbibresource{references.bib}
 \setlength{\bibitemsep}{\baselineskip}
 
@@ -40,6 +41,7 @@
 }
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize items}[circle]
+\setbeamercolor{item}{fg=Ink}
 \setbeamercolor{itemize item}{fg=Ink}
 \setbeamercolor{itemize subitem}{fg=Ink}
 \setbeamercolor{itemize subsubitem}{fg=Ink}
@@ -56,11 +58,9 @@
     \vskip0.4cm
 }
 
-\title{Presentation Title}
-\subtitle{A short subtitle}
-\author{Your Name}
-\institute{Your Organization}
-\date{\today}
+\title{Wpływ antydumpingu na handel międzynarodowy}
+\author{Mateusz Izydorczyk, Ignacy Tworzydło, Mateusz Zentara}
+\date{grudzień 2026}
 
 \begin{document}
 
@@ -68,12 +68,9 @@
     \titlepage
 \end{frame}
 
-\input{pages/01-bullets}
-\input{pages/02-columns}
-\input{pages/03-math}
-\input{pages/04-chart}
-\input{pages/05-image}
-\input{pages/06-citations}
-\input{pages/07-references}
+\input{pages/01-rq}
+\input{pages/02-h1}
+\input{pages/03-h2}
+\input{pages/04-references}
 
 \end{document}
