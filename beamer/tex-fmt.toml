@@ -1,0 +1,4 @@
+wrap = true
+wraplen = 120
+tabsize = 4
+tabchar = "space"

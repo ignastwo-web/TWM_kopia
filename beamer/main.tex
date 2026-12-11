@@ -1,0 +1,79 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage{csquotes}
+\usepackage[style=authoryear-ibid,backend=biber]{biblatex}
+\addbibresource{references.bib}
+\setlength{\bibitemsep}{\baselineskip}
+
+% Colors and title bar
+\definecolor{Accent}{HTML}{9B2743}
+\definecolor{Ink}{HTML}{26353A}
+\definecolor{Background}{HTML}{FAFAFA}
+\setbeamercolor{normal text}{fg=Ink,bg=Background}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=white,bg=Accent}
+\setbeamercolor{title}{fg=Ink}
+\setbeamercolor{subtitle}{fg=Ink}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\mdseries}
+\setbeamercolor{block title}{fg=white,bg=Accent}
+\setbeamercolor{block body}{fg=Ink,bg=Accent!5}
+\setbeamercolor{bibliography entry author}{fg=Ink}
+\setbeamercolor{bibliography entry title}{fg=Ink}
+\setbeamercolor{bibliography entry location}{fg=Ink}
+\setbeamercolor{bibliography entry note}{fg=Ink}
+\setbeamertemplate{bibliography item}{}
+\setbeamertemplate{frametitle continuation}{}
+\urlstyle{same}
+\DeclareFieldFormat{url}{\url{#1}}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+    \nointerlineskip
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.82cm,dp=0.30cm,leftskip=0.45cm]{frametitle}
+        \usebeamerfont{frametitle}\insertframetitle
+    \end{beamercolorbox}%
+}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamercolor{itemize item}{fg=Ink}
+\setbeamercolor{itemize subitem}{fg=Ink}
+\setbeamercolor{itemize subsubitem}{fg=Ink}
+\setbeamercolor{page number in head/foot}{fg=Ink!60}
+\setbeamerfont{page number in head/foot}{size=\footnotesize}
+\setbeamertemplate{footline}{%
+    \hbox to \paperwidth{%
+        \hfil
+        \usebeamercolor[fg]{page number in head/foot}%
+        \usebeamerfont{page number in head/foot}%
+        \insertframenumber\,/\,\inserttotalframenumber
+        \hspace{0.6cm}%
+    }%
+    \vskip0.4cm
+}
+
+\title{Presentation Title}
+\subtitle{A short subtitle}
+\author{Your Name}
+\institute{Your Organization}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+    \titlepage
+\end{frame}
+
+\input{pages/01-bullets}
+\input{pages/02-columns}
+\input{pages/03-math}
+\input{pages/04-chart}
+\input{pages/05-image}
+\input{pages/06-citations}
+\input{pages/07-references}
+
+\end{document}
