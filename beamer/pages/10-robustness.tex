@@ -1,0 +1,31 @@
+% Tabele w beamer/tabele/ generuje 02-analysis.ipynb, nie edytować ręcznie.
+% Każda tabela kończy się \hline, bo \hline tuż po \input w tabular się nie kompiluje.
+
+\begin{frame}{Odporność wyników}
+
+    \scriptsize
+    \centering
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}lcccc@{}}
+        \hline
+         & Środki & Bez importerów & \multicolumn{2}{c}{$\ln(1 + n)$ jak u~V\&Z} \\
+         & zamiast postępowań & z~UE & bez efektów stałych & efekty stałe \\
+        \hline
+        \input{tabele/odpornosc.tex}
+    \end{tabular}
+
+    \vspace{0.2em}
+    {\tiny Pozostałe zmienne grawitacyjne w~modelu, nie pokazane. Błędy klastrowane po organie AD.
+        $^{*}\,p<0{,}1$, $^{**}\,p<0{,}05$, $^{***}\,p<0{,}01$.\par}
+
+    \vspace{0.5em}
+    \raggedright
+    \footnotesize
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Środki ostateczne dają ten sam obraz co postępowania.
+        \item Bez krajów UE efekt $\var{SprawyPartner}_{ij}$ ma podobny rozmiar, ale jest nieistotny.
+        \item Z~$\ln(1 + n)$ efekt bezpośredni jest nieistotny, a~efekt mrożący bez efektów stałych silniejszy.
+    \end{itemize}
+
+\end{frame}

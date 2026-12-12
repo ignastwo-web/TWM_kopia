@@ -1,0 +1,39 @@
+\begin{frame}{Model}
+
+    \small
+    Model grawitacyjny \parencite{VandenbusscheZanardi2006}, OLS:
+    \begin{align*}
+        \ln \var{Import}_{ij} = {} & \mu_{ij}
+        + \beta_1 \ln \var{PKB}_j + \beta_2 \ln \var{Odległość}_{ij}
+        + \beta_3 \, \var{Granica}_{ij}                                                                    \\
+                                    & + \beta_4 \, \var{Język}_{ij} + \beta_5 \, \var{Kolonizator}_{ij}
+        + \beta_6 \, \var{RTA}_{ij}                                                                         \\
+                                    & + \gamma_1 \, \var{SprawyPartner}_{ij}
+        + \gamma_2 \, \var{SprawyAD}_j + \varepsilon_{ij}
+    \end{align*}
+
+    \begin{itemize}
+        \setlength{\itemsep}{0.2em}
+        \item $\mu_{ij}$ w~kolejnych modelach: $\beta_0 + \beta_7 \ln \var{PKB}_i$, efekt stały eksportera
+            $\alpha_i$, efekty stałe eksportera i~importera $\alpha_i + \delta_j$
+        \item $\delta_j$ pochłania $\ln \var{PKB}_j$ i~$\var{SprawyAD}_j$, więc ostatni model testuje tylko H1
+        \item \textbf{H1:} $\gamma_1 < 0$ \quad \textbf{H2:} $\gamma_2 < 0$
+        \item Błędy standardowe klastrowane po organie AD importera (np. UE to jeden organ)
+    \end{itemize}
+
+    % Notatka dla prezentującego, niewidoczna na slajdach.
+    \note{
+        \textbf{Dlaczego liczby postępowań, a~nie $\ln(1 + n)$ jak u~V\&Z}
+        \begin{itemize}
+            \item Jedna zasada dla obu zmiennych AD, a~nie postać dobrana do każdej z~osobna.
+            \item Każde postępowanie dotyczy innego produktu, więc skutki powinny się sumować. Logarytm zakłada,
+                że pierwsze postępowanie działa najmocniej, a~kolejne coraz słabiej.
+            \item Przy $\var{SprawyPartner}_{ij}$ dane wolą postać liniową. W~modelu (4) z~obiema wersjami naraz
+                liczba spraw zostaje ($-0{,}0099$, $p = 0{,}07$), a~logarytm spada do zera ($p = 0{,}97$).
+            \item Przy $\var{SprawyAD}_j$ obie postacie dają to samo, a~dane ich nie odróżniają.
+            \item Wersja V\&Z jest na slajdzie z~odpornością. Z~logarytmem efekt bezpośredni jest nieistotny,
+                mówimy to otwarcie.
+        \end{itemize}
+    }
+
+\end{frame}

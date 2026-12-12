@@ -7,7 +7,7 @@
 \pgfplotsset{compat=1.18}
 
 \usepackage{csquotes}
-\usepackage[style=authoryear-ibid,backend=biber,dashed=false]{biblatex}
+\usepackage[style=authoryear-ibid,backend=biber,dashed=false,useprefix=true]{biblatex}
 \addbibresource{references.bib}
 \setlength{\bibitemsep}{\baselineskip}
 
@@ -58,6 +58,9 @@
     \vskip0.4cm
 }
 
+% Nazwy zmiennych w równaniach (czcionka tekstu, bo zawierają polskie znaki).
+\newcommand{\var}[1]{\text{#1}}
+
 \title{Wpływ antydumpingu na handel międzynarodowy}
 \author{Mateusz Izydorczyk, Ignacy Tworzydło, Mateusz Zentara}
 \date{grudzień 2026}
@@ -68,9 +71,17 @@
     \titlepage
 \end{frame}
 
-\input{pages/01-rq}
-\input{pages/02-h1}
-\input{pages/03-h2}
-\input{pages/04-references}
+\input{pages/01-research-questions}
+\input{pages/02-hypothesis-1}
+\input{pages/03-hypothesis-2}
+\input{pages/04-data-and-sample}
+\input{pages/05-model}
+\input{pages/06-results-without-fe}
+\input{pages/07-why-fixed-effects}
+\input{pages/08-results-with-fe}
+\input{pages/09-hypotheses-verdict}
+\input{pages/10-robustness}
+\input{pages/11-conclusions}
+\input{pages/12-references}
 
 \end{document}

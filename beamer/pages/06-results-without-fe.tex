@@ -1,0 +1,31 @@
+% Tabele w beamer/tabele/ generuje 02-analysis.ipynb, nie edytować ręcznie.
+% Każda tabela kończy się \hline, bo \hline tuż po \input w tabular się nie kompiluje.
+
+\section{Wyniki}
+\begin{frame}{Wyniki bez efektów stałych}
+
+    \small
+    \centering
+    \begin{tabular}{@{}lcc@{}}
+        \hline
+         & (1) grawitacja & (2) + antydumping \\
+        \hline
+        \input{tabele/bez_fe.tex}
+    \end{tabular}
+
+    \vspace{0.2em}
+    {\tiny OLS na $\ln \var{Import}_{ij}$. W~nawiasach błędy standardowe klastrowane po organie AD.
+        $^{*}\,p<0{,}1$, $^{**}\,p<0{,}05$, $^{***}\,p<0{,}01$.\par}
+
+    % Notatka dla prezentującego, niewidoczna na slajdach.
+    \note{
+        \begin{itemize}
+            \item Zmienne grawitacyjne działają zgodnie z~teorią.
+            \item Postępowania wobec partnera idą w~parze z~większym importem, bo wszczyna się je wobec
+                dużych dostawców.
+            \item 100 dodatkowych postępowań importera to ok. $-6\%$ importu od wszystkich partnerów
+                ($p \approx 0{,}08$).
+        \end{itemize}
+    }
+
+\end{frame}

@@ -1,0 +1,33 @@
+\section{Dane i model}
+\begin{frame}{Dane}
+
+    \small
+    Przekrój 2015~r.: import kraju $j$ (importer) od kraju $i$ (eksporter), 23\,254 par z~dodatnim importem,
+    165 importerów.
+
+    \vspace{0.5em}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Grawitacja} (WITS, CEPII)
+            \begin{itemize}
+                \setlength{\itemsep}{0.1em}
+                \item $\var{Import}_{ij}$: wartość importu
+                \item $\var{PKB}_i$, $\var{PKB}_j$, $\var{Odległość}_{ij}$
+                \item 0/1: wspólna $\var{Granica}_{ij}$, wspólny $\var{Język}_{ij}$, wspólny
+                    $\var{Kolonizator}_{ij}$, umowa handlowa $\var{RTA}_{ij}$
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Antydumping} (WTO, sprawy skumulowane od 1995~r.)
+            \begin{itemize}
+                \setlength{\itemsep}{0.1em}
+                \item $\var{SprawyPartner}_{ij}$: postępowania $j$ wobec $i$ do VI 2014~r.
+                \item $\var{SprawyAD}_j$: wszystkie postępowania $j$ do 2014~r. (w~setkach)
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.5em}
+    Sprawy unii celnych (UE, SACU, Unia Eurazjatycka) przypisujemy każdemu członkowi.
+
+\end{frame}

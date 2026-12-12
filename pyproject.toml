@@ -1,7 +1,19 @@
 [project]
 name = "projekt-twm"
 version = "0.1.0"
-description = "Add your description here"
+description = "Wpływ antydumpingu na handel"
 readme = "README.txt"
 requires-python = ">=3.14"
-dependencies = ["pandas==3.1.2", "pyarrow==26.0.1"]
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pyfixest>=0.70.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.7",
+    "nbconvert>=7.18.0",
+]
